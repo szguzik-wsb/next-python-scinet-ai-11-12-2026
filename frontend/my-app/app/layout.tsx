@@ -34,21 +34,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               Strona główna
             </Link>
             <Link
-              href="/o-nas"
+              href="/about"
               className="text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
             >
               O nas SPA
             </Link>
 
             <a 
-              href="http://localhost:3000/o-nas"
+              href="http://localhost:3000/about"
               className="text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
             >
               O nas MPA
             </a>
 
             <Link
-              href="/kontakt"
+              href="/contact"
               className="text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
             >
               Kontakt
