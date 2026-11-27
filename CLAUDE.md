@@ -20,6 +20,12 @@ Read and follow these files as well:
   - DRY
   - SOLID
 
+## Dead code — zero tolerance
+
+- No dead code in the program: frontend files and backend files.
+- No dead code in the database, when the project uses one.
+- Dead code is removed.
+
 ## Code quality and tests
 
 - Code checks: ESLint (frontend), Black and PEP 8 (Python).

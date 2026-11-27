@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Link from "next/link";
+import { pageController } from "@/controllers/page-controller";
+import { NavBar } from "@/views/nav-bar";
+import { styles } from "@/views/styles";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,48 +15,18 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Aplikacja Next.js",
-  description: "Wygenerowano przez create-next-app",
-};
+export const metadata: Metadata = pageController.getRootMetadata();
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const site = pageController.getSite();
+
   return (
     <html
-      lang="pl"
+      lang={site.lang}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <header className="w-full border-b border-black/[.08] bg-white dark:border-white/[.145] dark:bg-black">
-          <nav className="mx-auto flex w-full max-w-3xl items-center justify-center gap-8 px-16 py-5 font-sans text-base font-medium sm:justify-start">
-            <Link
-              href="/"
-              className="text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
-            >
-              Strona główna
-            </Link>
-            <Link
-              href="/about"
-              className="text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
-            >
-              O nas SPA
-            </Link>
-
-            <a 
-              href="http://localhost:3000/about"
-              className="text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
-            >
-              O nas MPA
-            </a>
-
-            <Link
-              href="/contact"
-              className="text-zinc-600 transition-colors hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
-            >
-              Kontakt
-            </Link>
-          </nav>
-        </header>
+      <body className={styles.body}>
+        <NavBar items={site.navigation} />
         {children}
       </body>
     </html>
